@@ -26,8 +26,9 @@ SNU = input(f"Enter serial number (16 characters, default {DEFAULT_SNU}): ") or 
 
 # Validate SNU length
 if len(SNU) != 16:
-    print("Invalid serial number length. Using default value.")
-    SNU = DEFAULT_SNU
+    answer = input(f"Serial number length should match 16 characters (got {len(SNU)}). Use it anyway? (y/n): ")
+    if answer.strip().lower() not in ("y", "yes"):
+        SNU = DEFAULT_SNU
 
 # Prompt for version numbers
 try:
